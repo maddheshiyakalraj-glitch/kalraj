@@ -1,134 +1,85 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PMSM Virtual Labs</title>
+  <title>PMSM Virtual Lab</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
 <header class="top-header">
-  <div class="logo">
-    <span class="logo-icon">⚙</span>
-    <div>
-      <h1>Virtual Labs</h1>
-      <p>Electrical Engineering Laboratory</p>
-    </div>
-  </div>
+  <h1>PERMANENT MAGNET SYNCHRONOUS MOTOR</h1>
+  <h2>Electrical Machines Virtual Laboratory</h2>
+  <p>Interactive Virtual Experiment</p>
 </header>
 
-<div class="breadcrumb">
-  Electrical Engineering › Electrical Machines › Experiments
-</div>
+<nav class="breadcrumb">
+  Home / Electrical Engineering / Electrical Machines / PMSM
+</nav>
 
-<div class="lab-layout">
+<main class="lab-layout">
 
-  <nav class="sidebar">
+  <aside class="sidebar">
     <h3>Experiment Menu</h3>
-    <a href="#aim">Aim</a>
-    <a href="#theory">Theory</a>
-    <a href="#pretest">Pretest</a>
-    <a href="#procedure">Procedure</a>
-    <a href="#simulation">Simulation</a>
-    <a href="#posttest">Posttest</a>
-    <a href="#references">References</a>
-    <a href="#feedback">Feedback</a>
-  </nav>
+    <a href="./index.html">Home</a>
+    <a href="./aim.html">Aim</a>
+    <a href="./theory.html">Theory</a>
+    <a href="./pretest.html">Pretest</a>
+    <a href="./procedure.html">Procedure</a>
+    <a href="./simulation.html">Simulation</a>
+    <a href="./posttest.html">Posttest</a>
+    <a href="./references.html">References</a>
+    <a href="./feedback.html">Feedback</a>
+  </aside>
 
-  <main class="lab-content">
+  <section class="lab-content">
+    <div class="lab-section">
+      <h2>Welcome to PMSM Virtual Lab</h2>
 
-    <section id="aim" class="lab-section">
-      <h2>Aim</h2>
       <p>
-        To study the construction, working principle
-        and performance characteristics of a
-        Permanent Magnet Synchronous Motor (PMSM).
+        Welcome to the Permanent Magnet Synchronous Motor
+        Virtual Laboratory. This experiment helps students
+        understand the construction, working principle and
+        performance characteristics of a PMSM.
       </p>
-    </section>
 
-    <section id="theory" class="lab-section">
-      <h2>Theory</h2>
+      <h3>About the Experiment</h3>
       <p>
-        A Permanent Magnet Synchronous Motor (PMSM)
-        is an AC motor in which permanent magnets
-        are used in the rotor to produce a constant
-        magnetic field.
+        In this virtual experiment, students can explore
+        the 3D motor structure, observe the rotating magnetic
+        field, study motor operation and analyze performance
+        graphs through an interactive simulation.
       </p>
+
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Understand the construction of PMSM.</li>
+        <li>Study the working principle of PMSM.</li>
+        <li>Understand synchronous speed.</li>
+        <li>Observe the 3D motor simulation.</li>
+        <li>Analyze motor performance characteristics.</li>
+      </ul>
+
+      <h3>Experiment Navigation</h3>
       <p>
-        The stator consists of three-phase windings.
-        When a three-phase AC supply is applied,
-        a rotating magnetic field is produced.
-        The rotor follows this rotating magnetic
-        field and rotates at synchronous speed.
+        Select an experiment section from the menu to begin.
+        Complete the pretest before performing the simulation
+        and attempt the posttest after the experiment.
       </p>
-      <p><b>Synchronous Speed:</b></p>
-      <p>Ns = 120 × f / P</p>
-      <p>Where f = Frequency and P = Number of poles.</p>
-    </section>
 
-    <section id="pretest" class="lab-section">
-  <h2>Pretest</h2>
-  <div id="pretest-container"></div>
-</section>
+      <a href="./aim.html" class="start-button">
+        Start Experiment →
+      </a>
+    </div>
+  </section>
 
-    <section id="procedure" class="lab-section">
-      <h2>Procedure</h2>
-      <ol>
-        <li>Open the PMSM motor simulation.</li>
-        <li>Observe the 3D motor construction.</li>
-        <li>Click on Start Motor.</li>
-        <li>Change the motor speed using the slider.</li>
-        <li>Observe the rotor rotation.</li>
-        <li>Click Stop Motor to stop the simulation.</li>
-        <li>Observe the motor parameters and graphs.</li>
-      </ol>
-    </section>
+</main>
 
-    <section id="simulation" class="lab-section">
-  <h2>Simulation</h2>
-  <p>Interactive PMSM Virtual Laboratory - 3D, 2D and Performance Graph</p>
+<footer class="lab-footer">
+  <p>© PMSM Virtual Laboratory | Electrical Engineering</p>
+</footer>
 
-  <iframe
-    src="./experiment/simulation/index.html"
-    title="PMSM Interactive Simulation"
-    width="100%"
-    height="1450"
-    style="border: none; border-radius: 10px;"
-    loading="lazy">
-  </iframe>
-</section>
-    <section id="posttest" class="lab-section">
-  <h2>Posttest</h2>
-  <div id="posttest-container"></div>
-</section>
-
-    <section id="references" class="lab-section">
-      <h2>References</h2>
-      <ol>
-        <li>Electrical Machines textbooks.</li>
-        <li>Electrical Machine Design and Analysis.</li>
-        <li>Virtual Labs educational resources.</li>
-      </ol>
-    </section>
-
-    <section id="feedback" class="lab-section">
-      <h2>Feedback</h2>
-      <p>Thank you for using PMSM Virtual Lab.</p>
-      <label for="feedback-text">Your Feedback</label>
-      <textarea id="feedback-text"
-        placeholder="Write your feedback here"></textarea>
-      <button type="button"
-        onclick="alert('Thank you for your feedback!')">
-        Submit Feedback
-      </button>
-    </section>
-
-  </main>
-</div>
-
-
-<script type="module" src="./experiment/quiz.js"></script>
 </body>
 </html>
