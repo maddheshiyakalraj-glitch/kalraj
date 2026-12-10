@@ -1,1 +1,177 @@
 
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What is the full form of PMSM?",
+      "answers": {
+        "a": "Permanent Magnet Synchronous Motor",
+        "b": "Power Magnetic Switching Motor",
+        "c": "Permanent Mechanical Speed Motor",
+        "d": "Primary Magnet System Motor"
+      },
+      "explanations": {
+        "a": "Correct! PMSM stands for Permanent Magnet Synchronous Motor.",
+        "b": "Incorrect. PMSM does not stand for Power Magnetic Switching Motor.",
+        "c": "Incorrect. This is not the correct full form.",
+        "d": "Incorrect. PMSM stands for Permanent Magnet Synchronous Motor."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which part of a PMSM contains permanent magnets?",
+      "answers": {
+        "a": "Stator",
+        "b": "Rotor",
+        "c": "Frame",
+        "d": "Shaft"
+      },
+      "explanations": {
+        "a": "Incorrect. The stator contains three-phase windings.",
+        "b": "Correct! Permanent magnets are mounted on the rotor.",
+        "c": "Incorrect. The frame provides mechanical support.",
+        "d": "Incorrect. The shaft transfers mechanical power."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "On which principle does a PMSM operate?",
+      "answers": {
+        "a": "Electrostatic induction",
+        "b": "Magnetic interaction",
+        "c": "Chemical reaction",
+        "d": "Thermal expansion"
+      },
+      "explanations": {
+        "a": "Incorrect. PMSM operation is based on magnetic interaction.",
+        "b": "Correct! PMSM operates through interaction between stator and rotor magnetic fields.",
+        "c": "Incorrect. Chemical reactions are not involved in motor operation.",
+        "d": "Incorrect. Thermal expansion is not the operating principle."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which type of supply is generally applied to the stator of a PMSM?",
+      "answers": {
+        "a": "Single-phase DC",
+        "b": "Three-phase AC",
+        "c": "Pure DC",
+        "d": "Battery supply without conversion"
+      },
+      "explanations": {
+        "a": "Incorrect. A three-phase AC supply is generally used.",
+        "b": "Correct! Three-phase AC produces a rotating magnetic field.",
+        "c": "Incorrect. Pure DC does not produce the required rotating magnetic field.",
+        "d": "Incorrect. A suitable drive or inverter is generally used for motor operation."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the function of the stator in a PMSM?",
+      "answers": {
+        "a": "To produce a rotating magnetic field",
+        "b": "To store electrical energy",
+        "c": "To provide permanent magnet excitation",
+        "d": "To stop the rotor"
+      },
+      "explanations": {
+        "a": "Correct! The stator windings produce a rotating magnetic field.",
+        "b": "Incorrect. Energy storage is not the function of the stator.",
+        "c": "Incorrect. Permanent magnets are located on the rotor.",
+        "d": "Incorrect. The stator helps produce motor rotation."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which formula is used to calculate synchronous speed?",
+      "answers": {
+        "a": "Ns = 60P/f",
+        "b": "Ns = 120f/P",
+        "c": "Ns = f/P",
+        "d": "Ns = 120P/f"
+      },
+      "explanations": {
+        "a": "Incorrect. This is not the synchronous speed formula.",
+        "b": "Correct! Synchronous speed is calculated using Ns = 120f/P.",
+        "c": "Incorrect. The formula is missing the required factor.",
+        "d": "Incorrect. Frequency and number of poles are interchanged."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What happens when the supply frequency increases while the number of poles remains constant?",
+      "answers": {
+        "a": "Synchronous speed decreases",
+        "b": "Synchronous speed increases",
+        "c": "Synchronous speed becomes zero",
+        "d": "Motor stops immediately"
+      },
+      "explanations": {
+        "a": "Incorrect. Increasing frequency increases synchronous speed.",
+        "b": "Correct! Synchronous speed is directly proportional to supply frequency.",
+        "c": "Incorrect. Speed does not become zero due to increasing frequency.",
+        "d": "Incorrect. Increasing frequency does not make the motor stop immediately."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which material is commonly used to manufacture high-performance permanent magnets in PMSM?",
+      "answers": {
+        "a": "Copper",
+        "b": "Aluminium",
+        "c": "Neodymium-Iron-Boron (NdFeB)",
+        "d": "Plastic"
+      },
+      "explanations": {
+        "a": "Incorrect. Copper is commonly used in electrical windings.",
+        "b": "Incorrect. Aluminium is not a permanent magnet material.",
+        "c": "Correct! NdFeB is a commonly used high-strength permanent magnet material.",
+        "d": "Incorrect. Plastic is not used to produce the rotor magnetic field."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the main advantage of a PMSM compared to many conventional motors?",
+      "answers": {
+        "a": "Low efficiency",
+        "b": "High efficiency and power density",
+        "c": "High rotor copper losses",
+        "d": "No magnetic field"
+      },
+      "explanations": {
+        "a": "Incorrect. PMSM is known for high efficiency.",
+        "b": "Correct! High efficiency and power density are important advantages of PMSM.",
+        "c": "Incorrect. The permanent magnet rotor avoids rotor excitation copper losses.",
+        "d": "Incorrect. Magnetic fields are essential for PMSM operation."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which of the following is a common application of PMSM?",
+      "answers": {
+        "a": "Electric vehicles",
+        "b": "Water storage tanks",
+        "c": "Mechanical clocks only",
+        "d": "Simple heating elements"
+      },
+      "explanations": {
+        "a": "Correct! PMSM motors are widely used in electric vehicles.",
+        "b": "Incorrect. Water storage tanks do not require PMSM motors.",
+        "c": "Incorrect. PMSM is not limited to mechanical clocks.",
+        "d": "Incorrect. Heating elements do not use PMSM motor operation."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    }
+  ]
+}
+
