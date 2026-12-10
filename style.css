@@ -503,3 +503,304 @@ label {
   }
 
 }
+
+/* =====================================
+   EXACT VIRTUAL LABS REFERENCE LAYOUT
+===================================== */
+
+:root {
+  --vl-blue: #3998b9;
+  --vl-blue-dark: #2985a8;
+  --vl-orange: #f58220;
+  --vl-text: #354653;
+  --vl-border: #e4e4e4;
+}
+
+body {
+  background: #ffffff;
+  color: #333333;
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+/* HEADER */
+
+.vlabs-header {
+  position: relative;
+  background: #ffffff;
+  border: none;
+  box-shadow: none;
+}
+
+.top-navigation {
+  min-height: 104px;
+  padding: 10px 25px;
+  gap: 30px;
+}
+
+.menu-toggle {
+  width: 65px;
+  height: 65px;
+  border: none;
+  border-right: 1px solid #eeeeee;
+  border-radius: 0;
+}
+
+.menu-toggle span {
+  background: #777777;
+  height: 2px;
+  width: 26px;
+}
+
+.vlabs-brand {
+  min-width: 0;
+}
+
+.vlabs-brand img {
+  width: 160px;
+  max-height: 75px;
+}
+
+.vlabs-brand span {
+  display: none;
+}
+
+.header-experiment {
+  display: none;
+}
+
+/* ORANGE LINE */
+
+.orange-rule {
+  height: 8px;
+  width: 100%;
+  background: var(--vl-orange);
+}
+
+/* TOOLS BAR */
+
+.tools-row {
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 20px 15px;
+  background: #ffffff;
+}
+
+.tools-label {
+  font-size: 29px;
+  color: #64869a;
+}
+
+.tools-chevron {
+  font-size: 42px;
+  color: var(--vl-blue);
+}
+
+.tool-button {
+  display: inline-block;
+  padding: 14px 25px;
+  background: var(--vl-blue);
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  border-radius: 22px;
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+  display: flex;
+  max-width: 100%;
+  margin: 0;
+  background: white;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  flex: 0 0 205px;
+  width: 205px;
+  padding: 20px 25px;
+  background: white;
+  border-right: 1px solid #dddddd;
+}
+
+.sidebar h3 {
+  display: none;
+}
+
+.sidebar a {
+  display: block;
+  padding: 11px 10px;
+  margin: 2px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #344c5d;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: transparent;
+  border: none;
+  color: var(--vl-orange);
+}
+
+/* MAIN CONTENT */
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 0 35px 35px;
+  background: white;
+}
+
+.experiment-title {
+  text-align: center;
+  color: var(--vl-blue);
+  font-size: 30px;
+  font-weight: 600;
+  padding: 20px 5px 12px;
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 25px;
+}
+
+.page {
+  display: none;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: white;
+}
+
+.page.active {
+  display: block;
+}
+
+.page h2 {
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--vl-blue);
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 12px;
+  margin: 0 0 18px;
+}
+
+.page h3 {
+  font-size: 29px;
+  font-weight: 600;
+  color: var(--vl-blue);
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 10px;
+  margin-top: 45px;
+}
+
+.page p,
+.page li {
+  color: #333333;
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+/* BUTTONS */
+
+.start-button,
+.next-button,
+button:not(.menu-toggle) {
+  background: var(--vl-blue);
+  border: 1px solid var(--vl-blue);
+  border-radius: 22px;
+  padding: 13px 25px;
+  color: white;
+}
+
+/* SIMULATION */
+
+.simulation-frame {
+  width: 100%;
+  min-height: 650px;
+  border: 1px solid #dddddd;
+  border-radius: 0;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 900px) {
+  .top-navigation {
+    min-height: 85px;
+    padding: 8px 12px;
+    gap: 15px;
+  }
+
+  .vlabs-brand img {
+    width: 135px;
+  }
+
+  .tools-row {
+    min-height: 85px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tools-label {
+    font-size: 22px;
+  }
+
+  .tool-button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .sidebar {
+    flex: none;
+    width: 100%;
+    padding: 10px 15px;
+  }
+
+  .content {
+    padding: 0 15px 25px;
+  }
+
+  .experiment-title {
+    font-size: 23px;
+  }
+
+  .page h2 {
+    font-size: 30px;
+  }
+
+  .page h3 {
+    font-size: 23px;
+  }
+
+  .page p,
+  .page li {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .tools-row {
+    gap: 8px;
+  }
+
+  .tools-label {
+    font-size: 19px;
+  }
+
+  .tools-chevron {
+    font-size: 27px;
+  }
+
+  .tool-button {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+}
