@@ -122,7 +122,13 @@ function createQuiz(sectionId, questions, title) {
   });
 }
 
-document.addEventListener("DOMContentLoaded", function() {
+function startQuizzes() {
   createQuiz("pretest", quizzes.pretest, "Pre-Test");
   createQuiz("posttest", quizzes.posttest, "Post-Test");
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startQuizzes);
+} else {
+  startQuizzes();
+}
