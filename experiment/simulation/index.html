@@ -1,1 +1,752 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMSM Virtual Lab - Interactive Simulation</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#09111f;
+  color:#eaf2ff;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px;
+  text-align:center;
+  background:#101d32;
+  border-bottom:1px solid #29405e;
+}
+header h1{margin:0;font-size:25px;color:#54c8ff}
+header p{color:#a9bdd6;margin:8px 0 0}
+.container{max-width:1400px;margin:auto;padding:18px}
+.dashboard{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:16px;
+}
+.panel{
+  background:#111e31;
+  border:1px solid #29405e;
+  border-radius:12px;
+  padding:15px;
+  min-width:0;
+}
+.panel h2{
+  font-size:17px;
+  color:#54c8ff;
+  margin:0 0 12px;
+}
+.scene{
+  width:100%;
+  height:390px;
+  background:#080f1d;
+  border-radius:9px;
+  overflow:hidden;
+  position:relative;
+}
+#threeCanvas{width:100%;height:100%;display:block}
+.hint{
+  color:#9db1cb;
+  font-size:12px;
+  margin-top:8px;
+}
+.controls{display:grid;gap:15px}
+.control label{display:block;margin-bottom:8px;font-size:14px}
+input[type=range]{width:100%;accent-color:#29b9ff}
+select{
+  width:100%;
+  padding:10px;
+  background:#0a1526;
+  border:1px solid #385575;
+  color:white;
+  border-radius:6px;
+}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+button{
+  border:0;
+  border-radius:7px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.start{background:#16a66a;color:white}
+.stop{background:#dc4657;color:white}
+.reset{background:#375779;color:white}
+button:hover{filter:brightness(1.15)}
+.readings{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.reading{
+  background:#0a1729;
+  border:1px solid #263e5a;
+  padding:13px;
+  border-radius:8px;
+}
+.reading span{display:block;color:#9eb3cd;font-size:12px}
+.reading strong{font-size:22px;color:#54d5ff}
+canvas.diagram,canvas.graph{
+  display:block;
+  width:100%;
+  height:300px;
+  background:#081321;
+  border-radius:8px;
+}
+.info{
+  min-height:70px;
+  background:#0a1729;
+  padding:12px;
+  margin-top:12px;
+  border-radius:8px;
+  color:#bdcee2;
+  font-size:14px;
+  line-height:1.6;
+}
+.status{color:#ffc65b;font-weight:bold}
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:10px;
+  font-size:12px;
+  color:#b8c9dc;
+}
+.dot{
+  display:inline-block;width:9px;height:9px;
+  border-radius:50%;margin-right:5px;
+}
+.full{grid-column:1/-1}
+footer{
+  text-align:center;
+  color:#8298b3;
+  padding:20px;
+  font-size:12px;
+}
+@media(max-width:800px){
+  .dashboard{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .scene{height:320px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>PERMANENT MAGNET SYNCHRONOUS MOTOR</h1>
+  <p>Interactive Virtual Laboratory - 3D & 2D Simulation</p>
+</header>
+
+<div class="container">
+<div class="dashboard">
+
+<!-- 3D MOTOR -->
+<section class="panel">
+<h2>1. 3D PMSM Motor Model</h2>
+<div class="scene" id="scene">
+<canvas id="threeCanvas"></canvas>
+</div>
+<div class="hint">
+  Drag to rotate | Scroll to zoom | Click motor components to learn
+</div>
+<div class="info" id="componentInfo">
+  Select the stator, rotor, permanent magnets or shaft in the 3D model.
+</div>
+</section>
+
+<!-- CONTROLS -->
+<section class="panel">
+<h2>2. Motor Control Panel</h2>
+<div class="controls">
+
+<div class="control">
+<label>Supply Frequency: <strong id="freqValue">50 Hz</strong></label>
+<input id="frequency" type="range" min="10" max="100" value="50">
+</div>
+
+<div class="control">
+<label>Number of Poles</label>
+<select id="poles">
+<option value="2">2 Poles</option>
+<option value="4" selected>4 Poles</option>
+<option value="6">6 Poles</option>
+<option value="8">8 Poles</option>
+</select>
+</div>
+
+<div class="buttons">
+<button class="start" id="startBtn">START MOTOR</button>
+<button class="stop" id="stopBtn">STOP MOTOR</button>
+<button class="reset" id="resetBtn">RESET</button>
+</div>
+
+<div class="reading">
+<span>Motor Status</span>
+<strong id="motorStatus" style="font-size:17px">STOPPED</strong>
+</div>
+
+<div class="readings">
+<div class="reading">
+<span>Supply Frequency</span>
+<strong id="freqRead">50 Hz</strong>
+</div>
+<div class="reading">
+<span>Number of Poles</span>
+<strong id="poleRead">4</strong>
+</div>
+<div class="reading">
+<span>Synchronous Speed</span>
+<strong id="speedRead">1500</strong>
+</div>
+<div class="reading">
+<span>Rotor Speed</span>
+<strong id="rotorRead">0</strong>
+</div>
+</div>
+
+<div class="info">
+<strong>Synchronous Speed Formula</strong><br>
+Ns = 120 × f / P<br>
+f = Supply frequency (Hz)<br>
+P = Number of poles
+</div>
+
+</div>
+</section>
+
+<!-- 2D ANIMATION -->
+<section class="panel">
+<h2>3. 2D Rotating Magnetic Field</h2>
+<canvas id="diagram" class="diagram" width="600" height="300"></canvas>
+<div class="legend">
+<span><i class="dot" style="background:#ff5265"></i>Stator field</span>
+<span><i class="dot" style="background:#48baff"></i>Rotor field</span>
+<span><i class="dot" style="background:#ffd166"></i>Rotor position</span>
+</div>
+<div class="hint">Observe the rotating stator field and synchronized rotor position.</div>
+</section>
+
+<!-- GRAPH -->
+<section class="panel">
+<h2>4. Live Performance Graph</h2>
+<canvas id="graph" class="graph" width="600" height="300"></canvas>
+<div class="legend">
+<span><i class="dot" style="background:#42d9ff"></i>Calculated synchronous speed</span>
+<span><i class="dot" style="background:#ffc65b"></i>Rotor speed</span>
+</div>
+<div class="hint">The graph shows speed variation with simulation time.</div>
+</section>
+
+<!-- THEORY / OBSERVATIONS -->
+<section class="panel full">
+<h2>5. Experiment Observations</h2>
+<div class="info" id="observation">
+  Start the motor and change frequency or number of poles to observe the effect on synchronous speed.
+</div>
+</section>
+
+</div>
+</div>
+
+<footer>
+PMSM Virtual Lab | Educational Simulation
+</footer>
+
+<script>
+// ====================================
+// MOTOR PARAMETERS
+// ====================================
+
+let frequency = 50;
+let poles = 4;
+let running = false;
+let rotorAngle = 0;
+let elapsed = 0;
+let lastTime = performance.now();
+
+let targetSpeed = 1500;
+let actualSpeed = 0;
+
+let graphData = [];
+let graphTimer = 0;
+
+const $ = id => document.getElementById(id);
+
+function calculateSpeed(){
+  return (120 * frequency) / poles;
+}
+
+function updateParameters(){
+  frequency = Number($("frequency").value);
+  poles = Number($("poles").value);
+  targetSpeed = calculateSpeed();
+
+  $("freqValue").textContent = frequency + " Hz";
+  $("freqRead").textContent = frequency + " Hz";
+  $("poleRead").textContent = poles;
+  $("speedRead").textContent = Math.round(targetSpeed);
+
+  updateObservation();
+}
+
+function updateReadings(){
+  $("rotorRead").textContent = Math.round(actualSpeed);
+  $("motorStatus").textContent = running ? "RUNNING" : "STOPPED";
+  $("motorStatus").style.color = running ? "#36dc94" : "#ff697b";
+}
+
+// ====================================
+// THREE.JS 3D MODEL
+// ====================================
+
+const canvas = $("threeCanvas");
+
+const renderer = new THREE.WebGLRenderer({
+  canvas:canvas,
+  antialias:true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setClearColor(0x080f1d);
+
+const scene = new THREE.Scene();
+
+scene.add(new THREE.AmbientLight(0xffffff,0.65));
+
+const light = new THREE.DirectionalLight(0xffffff,1);
+light.position.set(5,8,6);
+scene.add(light);
+
+const camera = new THREE.PerspectiveCamera(45,1,0.1,100);
+camera.position.set(5,4,7);
+
+const orbit = new THREE.OrbitControls(camera,renderer.domElement);
+orbit.enableDamping = true;
+orbit.target.set(0,0,0);
+
+const motor = new THREE.Group();
+scene.add(motor);
+
+const rotorGroup = new THREE.Group();
+motor.add(rotorGroup);
+
+const materialStator = new THREE.MeshStandardMaterial({
+  color:0x526a83,
+  metalness:0.7,
+  roughness:0.35
+});
+
+const materialRotor = new THREE.MeshStandardMaterial({
+  color:0x2297ce,
+  metalness:0.65,
+  roughness:0.3
+});
+
+const magnetMaterials = [
+  new THREE.MeshStandardMaterial({color:0xff5265,metalness:0.3}),
+  new THREE.MeshStandardMaterial({color:0x368fff,metalness:0.3})
+];
+
+const shaftMaterial = new THREE.MeshStandardMaterial({
+  color:0xd5e1ed,
+  metalness:0.9,
+  roughness:0.2
+});
+
+function makeMesh(geometry,material,name,parent=motor){
+  const mesh = new THREE.Mesh(geometry,material);
+  mesh.name = name;
+  parent.add(mesh);
+  return mesh;
+}
+
+// Stator outer body
+const stator = makeMesh(
+  new THREE.TorusGeometry(1.8,0.27,16,80),
+  materialStator,
+  "Stator"
+);
+stator.rotation.x = Math.PI/2;
+
+// Stator inner ring
+const statorInner = makeMesh(
+  new THREE.TorusGeometry(1.36,0.09,12,64),
+  new THREE.MeshStandardMaterial({color:0x7d9bb5}),
+  "Stator Core"
+);
+statorInner.rotation.x = Math.PI/2;
+
+// Stator winding indicators
+for(let i=0;i<12;i++){
+  const a = i*Math.PI/6;
+  const coil = makeMesh(
+    new THREE.BoxGeometry(0.19,0.55,0.22),
+    new THREE.MeshStandardMaterial({
+      color:i%3===0?0xffb34e:i%3===1?0x48c9ff:0x9b8bff
+    }),
+    "Stator Winding"
+  );
+  coil.position.set(Math.cos(a)*1.62,0,Math.sin(a)*1.62);
+  coil.rotation.y = -a;
+}
+
+// Rotor
+const rotor = makeMesh(
+  new THREE.CylinderGeometry(1.05,1.05,0.55,48),
+  materialRotor,
+  "Rotor",
+  rotorGroup
+);
+
+// Permanent magnets
+for(let i=0;i<8;i++){
+  const a = i*Math.PI/4;
+  const magnet = makeMesh(
+    new THREE.BoxGeometry(0.29,0.58,0.2),
+    magnetMaterials[i%2],
+    "Permanent Magnet",
+    rotorGroup
+  );
+
+  magnet.position.set(
+    Math.cos(a)*0.96,
+    0,
+    Math.sin(a)*0.96
+  );
+  magnet.rotation.y = -a;
+}
+
+// Shaft
+const shaft = makeMesh(
+  new THREE.CylinderGeometry(0.17,0.17,2.8,32),
+  shaftMaterial,
+  "Shaft",
+  rotorGroup
+);
+
+// Rotor front cap
+const cap = makeMesh(
+  new THREE.CylinderGeometry(0.35,0.35,0.08,32),
+  shaftMaterial,
+  "Rotor Hub",
+  rotorGroup
+);
+cap.position.y = 0.3;
+
+// 3D selection
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+renderer.domElement.addEventListener("pointerdown",event=>{
+  const rect = renderer.domElement.getBoundingClientRect();
+
+  pointer.x = ((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y = -((event.clientY-rect.top)/rect.height)*2+1;
+
+  raycaster.setFromCamera(pointer,camera);
+
+  const hits = raycaster.intersectObjects(motor.children,true);
+
+  if(hits.length){
+    let object = hits[0].object;
+
+    while(object && !object.name){
+      object = object.parent;
+    }
+
+    if(object){
+      const descriptions = {
+        "Stator":"The stator is the stationary part containing the core and three-phase windings. It produces the rotating magnetic field.",
+        "Stator Core":"The stator core provides a magnetic path and supports the stator windings.",
+        "Stator Winding":"Three-phase windings generate a rotating magnetic field when supplied with AC.",
+        "Rotor":"The rotor is the rotating part of the motor. It follows the stator's rotating magnetic field.",
+        "Permanent Magnet":"Permanent magnets produce the rotor magnetic field without external rotor excitation.",
+        "Shaft":"The shaft transfers mechanical rotation from the rotor to the connected load.",
+        "Rotor Hub":"The rotor hub connects and supports the shaft assembly."
+      };
+
+      $("componentInfo").innerHTML =
+        "<strong>"+object.name+"</strong><br>"+
+        (descriptions[object.name] || "Part of the PMSM assembly.");
+    }
+  }
+});
+
+function resize3D(){
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener("resize",resize3D);
+resize3D();
+
+// ====================================
+// 2D MOTOR DIAGRAM
+// ====================================
+
+const dcanvas = $("diagram");
+const dctx = dcanvas.getContext("2d");
+
+function drawDiagram(){
+  const ctx = dctx;
+  const w = dcanvas.width;
+  const h = dcanvas.height;
+
+  ctx.clearRect(0,0,w,h);
+
+  const cx=w/2;
+  const cy=h/2;
+  const r=105;
+
+  ctx.strokeStyle="#536c89";
+  ctx.lineWidth=18;
+  ctx.beginPath();
+  ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.stroke();
+
+  ctx.strokeStyle="#91a8c3";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.arc(cx,cy,r-18,0,Math.PI*2);
+  ctx.stroke();
+
+  // Stator slots
+  for(let i=0;i<12;i++){
+    let a=i*Math.PI/6;
+    let x=cx+Math.cos(a)*r;
+    let y=cy+Math.sin(a)*r;
+
+    ctx.fillStyle=i%3===0?"#ffb34e":i%3===1?"#48c9ff":"#a18aff";
+    ctx.beginPath();
+    ctx.arc(x,y,6,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  // Rotor
+  ctx.fillStyle="#153d5c";
+  ctx.beginPath();
+  ctx.arc(cx,cy,58,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.strokeStyle="#53c9ff";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  // Stator rotating field
+  const angle=rotorAngle;
+  const fx=Math.cos(angle)*r*0.85;
+  const fy=Math.sin(angle)*r*0.85;
+
+  ctx.strokeStyle="#ff5265";
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.lineTo(cx+fx,cy+fy);
+  ctx.stroke();
+
+  // Rotor field
+  const rx=Math.cos(angle)*48;
+  const ry=Math.sin(angle)*48;
+
+  ctx.strokeStyle="#48baff";
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.lineTo(cx+rx,cy+ry);
+  ctx.stroke();
+
+  // Arrow head
+  ctx.fillStyle="#ff5265";
+  ctx.beginPath();
+  ctx.arc(cx+fx,cy+fy,7,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.fillStyle="#eaf2ff";
+  ctx.font="14px Arial";
+  ctx.fillText("Stator rotating field",15,22);
+  ctx.fillText("Rotor magnetic field",15,43);
+}
+
+// ====================================
+// PERFORMANCE GRAPH
+// ====================================
+
+const gcanvas=$("graph");
+const gctx=gcanvas.getContext("2d");
+
+function drawGraph(){
+  const ctx=gctx;
+  const w=gcanvas.width;
+  const h=gcanvas.height;
+
+  ctx.clearRect(0,0,w,h);
+
+  const left=55;
+  const right=w-20;
+  const top=25;
+  const bottom=h-42;
+
+  const maxSpeed=6500;
+
+  ctx.strokeStyle="#30445f";
+  ctx.lineWidth=1;
+
+  for(let i=0;i<=5;i++){
+    let y=bottom-(bottom-top)*i/5;
+    ctx.beginPath();
+    ctx.moveTo(left,y);
+    ctx.lineTo(right,y);
+    ctx.stroke();
+
+    ctx.fillStyle="#a5bad2";
+    ctx.font="11px Arial";
+    ctx.fillText(Math.round(maxSpeed*i/5),5,y+4);
+  }
+
+  ctx.fillStyle="#c7d6e8";
+  ctx.fillText("Speed (RPM)",5,14);
+  ctx.fillText("Time (s)",right-35,h-10);
+
+  function plot(key,color){
+    ctx.strokeStyle=color;
+    ctx.lineWidth=2.5;
+    ctx.beginPath();
+
+    graphData.forEach((p,i)=>{
+      const x=left+(right-left)*i/99;
+      const y=bottom-Math.min(p[key],maxSpeed)/maxSpeed*(bottom-top);
+
+      if(i===0)ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    });
+
+    ctx.stroke();
+  }
+
+  plot("target","#42d9ff");
+  plot("actual","#ffc65b");
+}
+
+// ====================================
+// OBSERVATION PANEL
+// ====================================
+
+function updateObservation(){
+  $("observation").innerHTML =
+    "Current frequency: <strong>"+frequency+" Hz</strong><br>"+
+    "Number of poles: <strong>"+poles+"</strong><br>"+
+    "Calculated synchronous speed: <strong>"+Math.round(targetSpeed)+" RPM</strong><br>"+
+    "Observation: Synchronous speed is directly proportional to frequency and inversely proportional to the number of poles.";
+}
+
+// ====================================
+// BUTTON CONTROLS
+// ====================================
+
+$("frequency").addEventListener("input",updateParameters);
+$("poles").addEventListener("change",updateParameters);
+
+$("startBtn").addEventListener("click",()=>{
+  running=true;
+  updateReadings();
+});
+
+$("stopBtn").addEventListener("click",()=>{
+  running=false;
+  actualSpeed=0;
+  updateReadings();
+});
+
+$("resetBtn").addEventListener("click",()=>{
+  running=false;
+  actualSpeed=0;
+  rotorAngle=0;
+  elapsed=0;
+  graphTimer=0;
+  graphData=[];
+  $("frequency").value=50;
+  $("poles").value=4;
+  updateParameters();
+  updateReadings();
+
+  graphData=Array.from({length:100},()=>({
+    target:0,
+    actual:0
+  }));
+  drawGraph();
+});
+
+// ====================================
+// MAIN ANIMATION LOOP
+// ====================================
+
+function animate(now){
+  requestAnimationFrame(animate);
+
+  const dt=Math.min((now-lastTime)/1000,0.05);
+  lastTime=now;
+
+  if(running){
+    const acceleration=4;
+    actualSpeed += (targetSpeed-actualSpeed)*
+      Math.min(1,acceleration*dt);
+
+    // Convert RPM to angular velocity
+    rotorAngle += actualSpeed*Math.PI/30*dt;
+    elapsed+=dt;
+  }else{
+    actualSpeed=0;
+  }
+
+  // Rotor rotation
+  rotorGroup.rotation.y=rotorAngle;
+
+  // 2D and graph updates
+  graphTimer+=dt;
+
+  if(graphTimer>=0.1){
+    graphTimer=0;
+
+    graphData.push({
+      target:running?targetSpeed:0,
+      actual:actualSpeed
+    });
+
+    if(graphData.length>100)graphData.shift();
+
+    drawGraph();
+    drawDiagram();
+    updateReadings();
+  }
+
+  orbit.update();
+  renderer.render(scene,camera);
+}
+
+// Initial graph
+graphData=Array.from({length:100},()=>({
+  target:0,
+  actual:0
+}));
+
+updateParameters();
+updateReadings();
+drawDiagram();
+drawGraph();
+
+requestAnimationFrame(animate);
+
+</script>
+</body>
+</html>
+
