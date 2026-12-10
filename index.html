@@ -413,7 +413,7 @@ const pageNames = {
 
 function showPage() {
 
-  let page = location.hash.replace("#", "") || "home";
+  let page = location.hash.replace("#", "") || "aim";
 
   if (!pageNames[page]) {
     page = "home";
@@ -438,8 +438,7 @@ function showPage() {
 
   });
 
-  document.getElementById("breadcrumb").textContent =
-    "Home / Electrical Engineering / PMSM / " + pageNames[page];
+  
 
   window.scrollTo(0, 0);
 
