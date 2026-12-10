@@ -1,1 +1,177 @@
 
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "A PMSM has a supply frequency of 50 Hz and 4 poles. What is its synchronous speed?",
+      "answers": {
+        "a": "750 RPM",
+        "b": "1000 RPM",
+        "c": "1500 RPM",
+        "d": "3000 RPM"
+      },
+      "explanations": {
+        "a": "Incorrect. The correct synchronous speed is 1500 RPM.",
+        "b": "Incorrect. Use Ns = 120f/P.",
+        "c": "Correct! Ns = (120 × 50)/4 = 1500 RPM.",
+        "d": "Incorrect. This speed corresponds to a 2-pole motor at 50 Hz."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why does the rotor of a PMSM rotate at synchronous speed?",
+      "answers": {
+        "a": "Due to mechanical friction",
+        "b": "Due to interaction between rotor and stator magnetic fields",
+        "c": "Due to heating of the rotor",
+        "d": "Due to gravity"
+      },
+      "explanations": {
+        "a": "Incorrect. Friction opposes motion rather than producing synchronization.",
+        "b": "Correct! Magnetic interaction causes the rotor to remain synchronized with the rotating magnetic field.",
+        "c": "Incorrect. Heating is not responsible for synchronization.",
+        "d": "Incorrect. Gravity is not the operating principle."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens to synchronous speed if the number of poles is doubled while frequency remains constant?",
+      "answers": {
+        "a": "Speed doubles",
+        "b": "Speed becomes half",
+        "c": "Speed remains constant",
+        "d": "Speed becomes zero"
+      },
+      "explanations": {
+        "a": "Incorrect. Increasing the number of poles decreases synchronous speed.",
+        "b": "Correct! Ns = 120f/P, so doubling P makes speed half.",
+        "c": "Incorrect. Synchronous speed depends on the number of poles.",
+        "d": "Incorrect. The motor does not stop because the number of poles is doubled."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which component produces the rotating magnetic field in a PMSM?",
+      "answers": {
+        "a": "Rotor permanent magnets",
+        "b": "Stator three-phase windings",
+        "c": "Motor shaft",
+        "d": "Motor frame"
+      },
+      "explanations": {
+        "a": "Incorrect. Permanent magnets produce the rotor magnetic field.",
+        "b": "Correct! Three-phase stator windings produce the rotating magnetic field.",
+        "c": "Incorrect. The shaft transfers mechanical power.",
+        "d": "Incorrect. The frame provides mechanical support."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is the primary function of an inverter in a PMSM drive system?",
+      "answers": {
+        "a": "To convert DC power into controlled AC power",
+        "b": "To store mechanical energy",
+        "c": "To increase rotor weight",
+        "d": "To eliminate the magnetic field"
+      },
+      "explanations": {
+        "a": "Correct! An inverter supplies controlled AC power to the motor from a DC source.",
+        "b": "Incorrect. An inverter is an electronic power converter.",
+        "c": "Incorrect. Increasing rotor weight is not its function.",
+        "d": "Incorrect. The magnetic field is essential for motor operation."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which of the following is a major advantage of permanent magnets in the rotor?",
+      "answers": {
+        "a": "Higher rotor excitation copper losses",
+        "b": "No requirement for rotor field excitation current",
+        "c": "Elimination of stator windings",
+        "d": "Zero mechanical losses"
+      },
+      "explanations": {
+        "a": "Incorrect. Permanent magnets avoid rotor excitation copper losses.",
+        "b": "Correct! Permanent magnets provide the rotor magnetic field without external excitation current.",
+        "c": "Incorrect. Stator windings are still required.",
+        "d": "Incorrect. Mechanical losses still exist."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "A 6-pole PMSM operates at a frequency of 60 Hz. Calculate its synchronous speed.",
+      "answers": {
+        "a": "600 RPM",
+        "b": "900 RPM",
+        "c": "1200 RPM",
+        "d": "1800 RPM"
+      },
+      "explanations": {
+        "a": "Incorrect. This is not the correct result.",
+        "b": "Incorrect. Recalculate using Ns = 120f/P.",
+        "c": "Correct! Ns = (120 × 60)/6 = 1200 RPM.",
+        "d": "Incorrect. This is the speed of a 4-pole motor at 60 Hz."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is the role of the air gap in a PMSM?",
+      "answers": {
+        "a": "It separates the stator and rotor",
+        "b": "It stores electrical energy",
+        "c": "It produces the supply frequency",
+        "d": "It controls the number of poles"
+      },
+      "explanations": {
+        "a": "Correct! The air gap provides clearance between the stationary stator and rotating rotor.",
+        "b": "Incorrect. Energy storage is not its main function.",
+        "c": "Incorrect. Supply frequency is determined by the electrical supply or drive.",
+        "d": "Incorrect. The air gap does not determine the number of poles."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which factor directly determines the synchronous speed of a PMSM?",
+      "answers": {
+        "a": "Supply frequency and number of poles",
+        "b": "Motor frame colour",
+        "c": "Shaft length only",
+        "d": "Air temperature only"
+      },
+      "explanations": {
+        "a": "Correct! Synchronous speed depends on supply frequency and number of poles.",
+        "b": "Incorrect. Frame colour has no effect on synchronous speed.",
+        "c": "Incorrect. Shaft length does not determine synchronous speed.",
+        "d": "Incorrect. Air temperature does not directly determine synchronous speed."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which control technique is commonly used for precise speed and torque control of PMSM?",
+      "answers": {
+        "a": "Scalar heating control",
+        "b": "Field Oriented Control (FOC)",
+        "c": "Mechanical friction control",
+        "d": "Gravity control"
+      },
+      "explanations": {
+        "a": "Incorrect. Heating is not a motor control technique.",
+        "b": "Correct! Field Oriented Control enables precise control of PMSM torque and speed.",
+        "c": "Incorrect. Mechanical friction is not a precise electronic control method.",
+        "d": "Incorrect. Gravity does not control PMSM speed and torque."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    }
+  ]
+}
+
