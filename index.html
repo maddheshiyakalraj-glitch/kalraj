@@ -6,604 +6,386 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PMSM Virtual Laboratory</title>
 
+<link rel="stylesheet" href="./style.css">
 
-* {
-  box-sizing: border-box;
-}
-
-:root {
-  --bg: #07111f;
-  --panel: #0b1928;
-  --panel-light: #102338;
-  --cyan: #4de4ff;
-  --green: #55e6a5;
-  --text: #eaf4ff;
-  --muted: #a8bdd0;
-  --border: #1d3b53;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-}
-
-/* HEADER */
-header {
-  background: linear-gradient(120deg, #07111f, #102b43);
-  color: var(--text);
-  padding: 26px 20px;
-  text-align: center;
-  border-bottom: 2px solid var(--cyan);
-  box-shadow: 0 5px 22px #0008;
-}
-
-header h1 {
-  margin: 0 0 10px;
-  font-size: 27px;
-  letter-spacing: 1px;
-  color: var(--cyan);
-}
-
-header h2 {
-  margin: 8px 0;
-  font-size: 20px;
-  color: var(--text);
-}
-
-header p {
-  color: var(--muted);
-  margin: 8px 0 0;
-}
-
-/* BREADCRUMB */
-.breadcrumb {
-  background: #0b1928;
-  color: var(--muted);
-  padding: 14px 25px;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-}
-
-/* MAIN LAYOUT */
-.layout {
-  display: flex;
-  gap: 22px;
-  padding: 24px;
-  align-items: flex-start;
-  max-width: 1600px;
-  margin: auto;
-}
-
-/* SIDEBAR */
-.sidebar {
-  width: 250px;
-  flex-shrink: 0;
-  background: var(--panel);
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 8px 25px #0005;
-  position: sticky;
-  top: 15px;
-}
-
-.sidebar h3 {
-  color: var(--cyan);
-  margin: 4px 0 18px;
-  padding-bottom: 13px;
-  border-bottom: 1px solid var(--border);
-  font-size: 17px;
-}
-
-.sidebar a {
-  display: block;
-  text-decoration: none;
-  color: var(--muted);
-  padding: 12px 14px;
-  margin: 5px 0;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  transition: .2s ease;
-}
-
-.sidebar a:hover,
-.sidebar a.active {
-  color: var(--cyan);
-  background: #123047;
-  border-color: #24536c;
-  font-weight: bold;
-}
-
-/* CONTENT */
-.content {
-  flex: 1;
-  min-width: 0;
-}
-
-.page {
-  display: none;
-  background: var(--panel);
-  padding: 30px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 8px 25px #0005;
-  min-height: 430px;
-}
-
-.page.active {
-  display: block;
-  animation: pageIn .25s ease;
-}
-
-@keyframes pageIn {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.page h2 {
-  color: var(--cyan);
-  font-size: 24px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-  margin-top: 0;
-}
-
-.page h3 {
-  color: var(--green);
-  margin-top: 27px;
-}
-
-.page p,
-.page li {
-  color: var(--text);
-  line-height: 1.8;
-}
-
-.page li {
-  margin-bottom: 7px;
-}
-
-.page ul,
-.page ol {
-  padding-left: 25px;
-}
-
-/* BUTTONS */
-.start-button,
-.next-button,
-button {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 12px 21px;
-  background: linear-gradient(110deg, #087eaa, #075d85);
-  color: white;
-  text-decoration: none;
-  border: 1px solid #35c8e8;
-  border-radius: 7px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .2s ease;
-}
-
-.start-button:hover,
-.next-button:hover,
-button:hover {
-  background: #0b9bc4;
-  box-shadow: 0 0 15px #4de4ff55;
-  transform: translateY(-1px);
-}
-
-button:disabled {
-  background: #344454;
-  border-color: #526477;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-/* SIMULATION */
-.simulation-frame {
-  display: block;
-  width: 100%;
-  height: 1500px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #07111f;
-  margin-top: 20px;
-}
-
-/* QUIZ */
-.quiz-question {
-  padding: 19px;
-  margin: 18px 0;
-  background: #102338;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-}
-
-.quiz-question label {
-  display: block;
-  padding: 10px;
-  margin: 5px 0;
-  color: var(--text);
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.quiz-question label:hover {
-  background: #17354b;
-}
-
-.quiz-question input {
-  margin-right: 9px;
-  accent-color: var(--cyan);
-}
-
-.quiz-explanation {
-  padding: 12px;
-  background: #102b2c;
-  color: var(--green);
-  border-left: 3px solid var(--green);
-  border-radius: 6px;
-}
-
-.quiz-result {
-  color: var(--green);
-  padding: 15px;
-  background: #102b2c;
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-/* FORM */
-input,
-textarea,
-select {
-  width: 100%;
-  padding: 12px;
-  background: #071522;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  outline: none;
-  font: inherit;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--cyan);
-  box-shadow: 0 0 8px #4de4ff33;
-}
-
-textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-label {
-  color: var(--cyan);
-}
-
-/* FOOTER */
-footer {
-  text-align: center;
-  background: #050d17;
-  color: var(--muted);
-  padding: 22px;
-  margin-top: 25px;
-  border-top: 1px solid var(--border);
-}
-
-/* RESPONSIVE */
-@media (max-width: 750px) {
-  .layout {
-    flex-direction: column;
-    padding: 12px;
-  }
-
-  .sidebar {
-    width: 100%;
-    position: static;
-  }
-
-  .content {
-    width: 100%;
-  }
-
-  .page {
-    padding: 19px;
-  }
-
-  header h1 {
-    font-size: 21px;
-  }
-
-  header h2 {
-    font-size: 17px;
-  }
-
-  .simulation-frame {
-    height: 1200px;
-  }
-}
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<header>
-  <h1>PERMANENT MAGNET SYNCHRONOUS MOTOR</h1>
-  <h2>Electrical Machines Virtual Laboratory</h2>
-  <p>Interactive Virtual Experiment</p>
+<!-- HEADER -->
+<header class="vlabs-header">
+  <nav class="top-navigation">
+
+    <button class="menu-toggle" type="button"
+      aria-label="Toggle experiment menu"
+      aria-expanded="false"
+      onclick="toggleExperimentMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a class="vlabs-brand" href="#home">
+      <img
+        src="https://raw.githubusercontent.com/aman6387-ctrl/amanag/gh-pages/assets/images/vlabs-color-small-moe.jpg"
+        alt="Virtual Labs logo">
+
+      <span>
+        <strong>VIRTUAL LABS</strong>
+        <small>Electrical Machines Virtual Laboratory</small>
+      </span>
+    </a>
+
+    <div class="header-experiment">
+      PERMANENT MAGNET SYNCHRONOUS MOTOR
+    </div>
+
+  </nav>
 </header>
 
+<!-- BREADCRUMB -->
 <div class="breadcrumb" id="breadcrumb">
   Home / Electrical Engineering / PMSM
 </div>
 
+<!-- MAIN LAYOUT -->
 <div class="layout">
 
-<nav class="sidebar">
-  <h3>Experiment Menu</h3>
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="experiment-sidebar">
 
-  <a href="#home" data-page="home">Home</a>
-  <a href="#aim" data-page="aim">Aim</a>
-  <a href="#theory" data-page="theory">Theory</a>
-  <a href="#pretest" data-page="pretest">Pretest</a>
-  <a href="#procedure" data-page="procedure">Procedure</a>
-  <a href="#simulation" data-page="simulation">Simulation</a>
-  <a href="#posttest" data-page="posttest">Posttest</a>
-  <a href="#references" data-page="references">References</a>
-  <a href="#feedback" data-page="feedback">Feedback</a>
-</nav>
+    <h3>Experiment Menu</h3>
 
-<main class="content">
+    <a href="#home" data-page="home">Home</a>
+    <a href="#aim" data-page="aim">Aim</a>
+    <a href="#theory" data-page="theory">Theory</a>
+    <a href="#pretest" data-page="pretest">Pretest</a>
+    <a href="#procedure" data-page="procedure">Procedure</a>
+    <a href="#simulation" data-page="simulation">Simulation</a>
+    <a href="#posttest" data-page="posttest">Posttest</a>
+    <a href="#references" data-page="references">References</a>
+    <a href="#feedback" data-page="feedback">Feedback</a>
 
-<!-- HOME -->
-<section class="page" id="home">
-  <h2>Welcome to PMSM Virtual Lab</h2>
+  </nav>
 
-  <p>
-    Welcome to the Permanent Magnet Synchronous Motor
-    Virtual Laboratory. This experiment helps students
-    understand the construction, working principle and
-    performance characteristics of PMSM.
-  </p>
+  <!-- CONTENT -->
+  <main class="content">
 
-  <h3>About the Experiment</h3>
-  <p>
-    This virtual laboratory provides an interactive
-    environment to study the operation of a Permanent
-    Magnet Synchronous Motor using 3D visualization,
-    2D magnetic field representation and performance graphs.
-  </p>
+    <!-- HOME -->
+    <section class="page" id="home">
 
-  <h3>Learning Objectives</h3>
-  <ul>
-    <li>Understand the construction of PMSM.</li>
-    <li>Study the working principle of PMSM.</li>
-    <li>Understand synchronous speed.</li>
-    <li>Observe the rotating magnetic field.</li>
-    <li>Analyze motor performance characteristics.</li>
-  </ul>
+      <h2>Welcome to PMSM Virtual Lab</h2>
 
-  <a class="start-button" href="#aim">Start Experiment →</a>
-</section>
+      <p>
+        Welcome to the Permanent Magnet Synchronous Motor
+        Virtual Laboratory. This experiment helps students
+        understand the construction, working principle and
+        performance characteristics of PMSM.
+      </p>
 
-<!-- AIM -->
-<section class="page" id="aim">
-  <h2>Aim of the Experiment</h2>
+      <h3>About the Experiment</h3>
 
-  <p>
-    To study the construction, working principle and
-    performance characteristics of a Permanent Magnet
-    Synchronous Motor (PMSM) using an interactive
-    virtual laboratory.
-  </p>
+      <p>
+        This virtual laboratory provides an interactive
+        environment to study the operation of a Permanent
+        Magnet Synchronous Motor using 3D visualization,
+        2D magnetic field representation and performance graphs.
+      </p>
 
-  <h3>Objectives</h3>
-  <ol>
-    <li>To understand the basic construction of PMSM.</li>
-    <li>To study the working principle of PMSM.</li>
-    <li>To observe the rotating magnetic field.</li>
-    <li>To study the effect of frequency on synchronous speed.</li>
-    <li>To analyze the performance characteristics of PMSM.</li>
-  </ol>
+      <h3>Learning Objectives</h3>
 
-  <a class="next-button" href="#theory">Next: Theory →</a>
-</section>
+      <ul>
+        <li>Understand the construction of PMSM.</li>
+        <li>Study the working principle of PMSM.</li>
+        <li>Understand synchronous speed.</li>
+        <li>Observe the rotating magnetic field.</li>
+        <li>Analyze motor performance characteristics.</li>
+      </ul>
 
-<!-- THEORY -->
-<section class="page" id="theory">
-  <h2>Theory</h2>
+      <a class="start-button" href="#aim">
+        Start Experiment →
+      </a>
 
-  <h3>Introduction</h3>
-  <p>
-    A Permanent Magnet Synchronous Motor (PMSM) is an
-    AC synchronous motor in which permanent magnets
-    are used in the rotor to produce the magnetic field.
-  </p>
+    </section>
 
-  <h3>Construction</h3>
-  <p>
-    The main parts of a PMSM are the stator, rotor,
-    permanent magnets, shaft and bearings. The stator
-    contains three-phase windings, while the rotor
-    contains permanent magnets.
-  </p>
+    <!-- AIM -->
+    <section class="page" id="aim">
 
-  <h3>Working Principle</h3>
-  <p>
-    When a three-phase AC supply is applied to the
-    stator windings, a rotating magnetic field is produced.
-    The permanent magnet rotor interacts with this field
-    and rotates synchronously with it.
-  </p>
+      <h2>Aim of the Experiment</h2>
 
-  <h3>Synchronous Speed</h3>
-  <p>
-    The synchronous speed of a motor is given by:
-  </p>
+      <p>
+        To study the construction, working principle and
+        performance characteristics of a Permanent Magnet
+        Synchronous Motor (PMSM) using an interactive
+        virtual laboratory.
+      </p>
 
-  <p><b>Ns = 120 × f / P</b></p>
+      <h3>Objectives</h3>
 
-  <p>Where:</p>
-  <ul>
-    <li>Ns = Synchronous speed in RPM</li>
-    <li>f = Supply frequency in Hz</li>
-    <li>P = Number of poles</li>
-  </ul>
+      <ol>
+        <li>To understand the basic construction of PMSM.</li>
+        <li>To study the working principle of PMSM.</li>
+        <li>To observe the rotating magnetic field.</li>
+        <li>To study the effect of frequency on synchronous speed.</li>
+        <li>To analyze the performance characteristics of PMSM.</li>
+      </ol>
 
-  <h3>Advantages</h3>
-  <ul>
-    <li>High efficiency.</li>
-    <li>High power density.</li>
-    <li>Good dynamic performance.</li>
-    <li>No rotor copper losses due to field winding.</li>
-  </ul>
+      <a class="next-button" href="#theory">
+        Next: Theory →
+      </a>
 
-  <a class="next-button" href="#pretest">Next: Pretest →</a>
-</section>
+    </section>
 
-<!-- PRETEST -->
-<section class="page" id="pretest">
-  <h2>Pretest</h2>
-  <p>
-    Attempt the following questions to evaluate your
-    basic knowledge before performing the experiment.
-  </p>
+    <!-- THEORY -->
+    <section class="page" id="theory">
 
-  <div id="pretest-container">Loading Pretest...</div>
+      <h2>Theory</h2>
 
-  <a class="next-button" href="#procedure">Next: Procedure →</a>
-</section>
+      <h3>Introduction</h3>
 
-<!-- PROCEDURE -->
-<section class="page" id="procedure">
-  <h2>Procedure</h2>
+      <p>
+        A Permanent Magnet Synchronous Motor (PMSM) is an
+        AC synchronous motor in which permanent magnets
+        are used in the rotor to produce the magnetic field.
+      </p>
 
-  <ol>
-    <li>Open the PMSM virtual laboratory simulation.</li>
-    <li>Observe the 3D construction of the motor.</li>
-    <li>Identify the stator, rotor, magnets and shaft.</li>
-    <li>Start the motor using the simulation controls.</li>
-    <li>Observe the rotating magnetic field in the 2D view.</li>
-    <li>Change the frequency or pole settings where available.</li>
-    <li>Observe the changes in motor speed.</li>
-    <li>Study the performance graph.</li>
-    <li>Stop and reset the simulation after observation.</li>
-  </ol>
+      <h3>Construction</h3>
 
-  <h3>Observation</h3>
-  <p>
-    Observe how the motor speed changes with frequency
-    and how the performance graph responds to the
-    simulation parameters.
-  </p>
+      <p>
+        The main parts of a PMSM are the stator, rotor,
+        permanent magnets, shaft and bearings. The stator
+        contains three-phase windings, while the rotor
+        contains permanent magnets.
+      </p>
 
-  <a class="next-button" href="#simulation">Open Simulation →</a>
-</section>
+      <h3>Working Principle</h3>
 
-<!-- SIMULATION -->
-<section class="page" id="simulation">
-  <h2>PMSM Interactive Simulation</h2>
+      <p>
+        When a three-phase AC supply is applied to the
+        stator windings, a rotating magnetic field is produced.
+        The permanent magnet rotor interacts with this field
+        and rotates synchronously with it.
+      </p>
 
-  <p>
-    Explore the 3D motor model, 2D rotating magnetic
-    field and live performance graph.
-  </p>
+      <h3>Synchronous Speed</h3>
 
-  <iframe
-    class="simulation-frame"
-    src="./experiment/simulation/index.html"
-    title="PMSM 3D and 2D Simulation"
-    loading="lazy">
-  </iframe>
+      <p>
+        The synchronous speed of a motor is given by:
+      </p>
 
-  <a class="next-button" href="#posttest">Next: Posttest →</a>
-</section>
+      <p><b>Ns = 120 × f / P</b></p>
 
-<!-- POSTTEST -->
-<section class="page" id="posttest">
-  <h2>Posttest</h2>
-  <p>
-    Attempt the following questions after completing
-    the virtual experiment.
-  </p>
+      <p>Where:</p>
 
-  <div id="posttest-container">Loading Posttest...</div>
+      <ul>
+        <li>Ns = Synchronous speed in RPM</li>
+        <li>f = Supply frequency in Hz</li>
+        <li>P = Number of poles</li>
+      </ul>
 
-  <a class="next-button" href="#references">Next: References →</a>
-</section>
+      <h3>Advantages</h3>
 
-<!-- REFERENCES -->
-<section class="page" id="references">
-  <h2>References</h2>
+      <ul>
+        <li>High efficiency.</li>
+        <li>High power density.</li>
+        <li>Good dynamic performance.</li>
+        <li>No rotor copper losses due to field winding.</li>
+      </ul>
 
-  <ol>
-    <li>
-      P. S. Bimbhra, Electrical Machinery,
-      Khanna Publishers.
-    </li>
-    <li>
-      I. J. Nagrath and D. P. Kothari,
-      Electric Machines, McGraw Hill.
-    </li>
-    <li>
-      Stephen J. Chapman, Electric Machinery
-      Fundamentals, McGraw Hill.
-    </li>
-    <li>
-      Virtual Labs educational resources,
-      Ministry of Education, Government of India.
-    </li>
-  </ol>
+      <a class="next-button" href="#pretest">
+        Next: Pretest →
+      </a>
 
-  <a class="next-button" href="#feedback">Next: Feedback →</a>
-</section>
+    </section>
 
-<!-- FEEDBACK -->
-<section class="page" id="feedback">
-  <h2>Feedback</h2>
+    <!-- PRETEST -->
+    <section class="page" id="pretest">
 
-  <p>
-    Your feedback helps improve this virtual laboratory.
-    Please share your experience.
-  </p>
+      <h2>Pretest</h2>
 
-  <form id="feedback-form">
-    <label for="student-name">Name (optional)</label>
-    <p><input id="student-name" type="text"
-      placeholder="Enter your name"></p>
+      <p>
+        Attempt the following questions to evaluate your
+        basic knowledge before performing the experiment.
+      </p>
 
-    <label for="feedback-text">Your Feedback</label>
-    <p>
-      <textarea id="feedback-text"
-        required
-        placeholder="Write your feedback here"></textarea>
-    </p>
+      <div id="pretest-container">
+        Loading Pretest...
+      </div>
 
-    <button type="submit">Submit Feedback</button>
-  </form>
+      <a class="next-button" href="#procedure">
+        Next: Procedure →
+      </a>
 
-  <p id="feedback-message" aria-live="polite"></p>
-</section>
+    </section>
 
-</main>
+    <!-- PROCEDURE -->
+    <section class="page" id="procedure">
+
+      <h2>Procedure</h2>
+
+      <ol>
+        <li>Open the PMSM virtual laboratory simulation.</li>
+        <li>Observe the 3D construction of the motor.</li>
+        <li>Identify the stator, rotor, magnets and shaft.</li>
+        <li>Start the motor using the simulation controls.</li>
+        <li>Observe the rotating magnetic field in the 2D view.</li>
+        <li>Change the frequency or pole settings where available.</li>
+        <li>Observe the changes in motor speed.</li>
+        <li>Study the performance graph.</li>
+        <li>Stop and reset the simulation after observation.</li>
+      </ol>
+
+      <h3>Observation</h3>
+
+      <p>
+        Observe how the motor speed changes with frequency
+        and how the performance graph responds to the
+        simulation parameters.
+      </p>
+
+      <a class="next-button" href="#simulation">
+        Open Simulation →
+      </a>
+
+    </section>
+
+    <!-- SIMULATION -->
+    <section class="page" id="simulation">
+
+      <h2>PMSM Interactive Simulation</h2>
+
+      <p>
+        Explore the 3D motor model, 2D rotating magnetic
+        field and live performance graph.
+      </p>
+
+      <iframe
+        class="simulation-frame"
+        src="./experiment/simulation/index.html"
+        title="PMSM 3D and 2D Simulation"
+        loading="lazy">
+      </iframe>
+
+      <a class="next-button" href="#posttest">
+        Next: Posttest →
+      </a>
+
+    </section>
+
+    <!-- POSTTEST -->
+    <section class="page" id="posttest">
+
+      <h2>Posttest</h2>
+
+      <p>
+        Attempt the following questions after completing
+        the virtual experiment.
+      </p>
+
+      <div id="posttest-container">
+        Loading Posttest...
+      </div>
+
+      <a class="next-button" href="#references">
+        Next: References →
+      </a>
+
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="page" id="references">
+
+      <h2>References</h2>
+
+      <ol>
+        <li>
+          P. S. Bimbhra, Electrical Machinery,
+          Khanna Publishers.
+        </li>
+
+        <li>
+          I. J. Nagrath and D. P. Kothari,
+          Electric Machines, McGraw Hill.
+        </li>
+
+        <li>
+          Stephen J. Chapman, Electric Machinery
+          Fundamentals, McGraw Hill.
+        </li>
+
+        <li>
+          Virtual Labs educational resources,
+          Ministry of Education, Government of India.
+        </li>
+      </ol>
+
+      <a class="next-button" href="#feedback">
+        Next: Feedback →
+      </a>
+
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="page" id="feedback">
+
+      <h2>Feedback</h2>
+
+      <p>
+        Your feedback helps improve this virtual laboratory.
+        Please share your experience.
+      </p>
+
+      <form id="feedback-form">
+
+        <label for="student-name">
+          Name (optional)
+        </label>
+
+        <p>
+          <input
+            id="student-name"
+            type="text"
+            placeholder="Enter your name">
+        </p>
+
+        <label for="feedback-text">
+          Your Feedback
+        </label>
+
+        <p>
+          <textarea
+            id="feedback-text"
+            required
+            placeholder="Write your feedback here">
+          </textarea>
+        </p>
+
+        <button type="submit">
+          Submit Feedback
+        </button>
+
+      </form>
+
+      <p id="feedback-message" aria-live="polite"></p>
+
+    </section>
+
+  </main>
+
 </div>
 
-<footer>
-  <p>© PMSM Virtual Laboratory | Electrical Engineering</p>
+<!-- FOOTER -->
+<footer class="vlabs-footer">
+  <p>
+    © Virtual Labs | Permanent Magnet Synchronous Motor Experiment
+  </p>
 </footer>
 
+<!-- JAVASCRIPT -->
 <script>
+
 const pageNames = {
   home: "Home",
   aim: "Aim",
@@ -617,6 +399,7 @@ const pageNames = {
 };
 
 function showPage() {
+
   let page = location.hash.replace("#", "") || "home";
 
   if (!pageNames[page]) {
@@ -628,35 +411,69 @@ function showPage() {
   });
 
   const selectedPage = document.getElementById(page);
+
   if (selectedPage) {
     selectedPage.classList.add("active");
   }
 
   document.querySelectorAll(".sidebar a").forEach(link => {
+
     link.classList.toggle(
       "active",
       link.dataset.page === page
     );
+
   });
 
   document.getElementById("breadcrumb").textContent =
     "Home / Electrical Engineering / PMSM / " + pageNames[page];
 
   window.scrollTo(0, 0);
+
+}
+
+function toggleExperimentMenu() {
+
+  const sidebar = document.getElementById("experiment-sidebar");
+
+  const toggle = document.querySelector(".menu-toggle");
+
+  const isOpen = sidebar.classList.toggle("sidebar-open");
+
+  toggle.setAttribute("aria-expanded", String(isOpen));
+
 }
 
 window.addEventListener("hashchange", showPage);
+
+document.querySelectorAll(".sidebar a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    document.getElementById("experiment-sidebar")
+      .classList.remove("sidebar-open");
+
+    document.querySelector(".menu-toggle")
+      .setAttribute("aria-expanded", "false");
+
+  });
+
+});
+
 showPage();
 
 document.getElementById("feedback-form")
   .addEventListener("submit", function(event) {
+
     event.preventDefault();
 
     document.getElementById("feedback-message").textContent =
       "Thank you for your feedback!";
 
     this.reset();
+
   });
+
 </script>
 
 <script type="module" src="./experiment/quiz.js"></script>
